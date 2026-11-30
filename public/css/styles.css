@@ -266,7 +266,12 @@ a:hover {
   border-radius: 5px;
 }
 
+.hero-heading {
+  margin: 0;
+}
+
 .hero-title {
+  display: block;
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(5.2rem, 21vw, 15.5rem);
@@ -277,10 +282,12 @@ a:hover {
 }
 
 .hero-subtitle {
+  display: block;
   margin: 18px auto 0;
   max-width: 680px;
   font-family: var(--font-sub);
   font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: 0.04em;
   color: var(--text);
