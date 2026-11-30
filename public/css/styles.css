@@ -72,6 +72,12 @@ img {
   display: block;
 }
 
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -975,7 +981,12 @@ a:hover {
   border-radius: 6px;
   font-size: 0.88em;
   color: var(--accent);
+  overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.doc-content a {
+  overflow-wrap: anywhere;
 }
 
 .highlight-box {
@@ -1258,7 +1269,10 @@ dialog.lightbox-modal::backdrop {
 }
 
 .lightbox-img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 110px);
+  margin: 0 auto;
   border-radius: 16px;
 }
 
@@ -1326,6 +1340,10 @@ dialog.lightbox-modal::backdrop {
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding: 0 18px;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
@@ -1339,7 +1357,7 @@ dialog.lightbox-modal::backdrop {
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    padding: 16px 24px 22px;
+    padding: 16px 20px 22px;
     background: rgba(8, 8, 8, 0.98);
     border-bottom: 1px solid var(--border-subtle);
   }
@@ -1349,24 +1367,175 @@ dialog.lightbox-modal::backdrop {
   }
 
   .nav-links a {
-    padding: 10px 4px;
+    padding: 12px 4px;
   }
 
   .nav-cta {
     justify-content: center;
-    margin-top: 6px;
+    margin-top: 8px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 40px 0 36px;
+  }
+
+  .hero-eyebrow {
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-size: 0.96rem;
+    line-height: 1.25;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(4.6rem, 23vw, 7rem);
+  }
+
+  .hero-subtitle {
+    margin-top: 12px;
+    font-size: 1.4rem;
+  }
+
+  .hero-description {
+    margin: 10px auto 26px;
+    font-size: 0.96rem;
+  }
+
+  .store-badges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 344px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .store-badge-btn,
+  .ios-coming-soon-btn {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 478 / 142;
+  }
+
+  .store-badge-btn img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  .ios-coming-soon-btn {
+    padding: 0 10px;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .ios-coming-soon-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .ios-coming-soon-main {
+    font-size: clamp(0.98rem, 3.8vw, 1.15rem);
+  }
+
+  .ios-coming-soon-eyebrow {
+    font-size: 0.6rem;
+  }
+
+  /* Center the 3rd badge cleanly if a row ever has an odd count */
+  .store-badges > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+
+  .scroll-cue {
+    margin-top: 32px;
   }
 
   .section {
-    padding: 68px 0;
+    padding: 60px 0;
+  }
+
+  .section-header {
+    margin-bottom: 34px;
+  }
+
+  .exercise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .exercise-card-title {
+    font-size: 1rem;
+    padding: 8px 8px;
+  }
+
+  .exercise-card--highlight {
+    padding: 14px 10px;
+  }
+
+  .exercise-card--highlight .highlight-number {
+    font-size: 2.4rem;
+  }
+
+  .exercise-card--highlight .highlight-label {
+    font-size: 1rem;
+  }
+
+  .pillar-card {
+    padding: 22px 18px;
+  }
+
+  .supporter-callout {
+    padding: 20px 18px;
+  }
+
+  .carousel-track {
+    gap: 14px;
+    margin: 0 -18px;
+    padding: 6px 12vw 18px;
+    scroll-padding-inline: 12vw;
   }
 
   .screenshot-slide {
-    flex: 0 0 250px;
+    flex: 0 0 min(76vw, 285px);
+  }
+
+  .review-card {
+    padding: 18px;
+  }
+
+  .page-hero {
+    padding: 40px 0 28px;
+  }
+
+  .doc-layout {
+    padding: 32px 0 64px;
+  }
+
+  .doc-toc {
+    padding: 16px 18px;
+  }
+
+  .faq-item summary {
+    padding: 16px 18px;
+    font-size: 0.98rem;
+  }
+
+  .faq-answer {
+    padding: 0 18px 18px;
+  }
+
+  .site-footer {
+    padding: 44px 0 calc(28px + env(safe-area-inset-bottom));
   }
 
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 

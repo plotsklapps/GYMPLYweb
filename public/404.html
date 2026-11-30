@@ -16,8 +16,17 @@
         <img src="/assets/images/gymplylogo.png" alt="GYMPLY emblem" width="32" height="32">
         <span>GYMPLY.</span>
       </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
       <nav aria-label="Primary navigation">
-        <ul class="nav-links" style="display: flex; position: static; flex-direction: row; background: transparent; border: 0; padding: 0;">
+        <ul id="primary-nav" class="nav-links">
           <li><a href="/">Home</a></li>
           <li><a href="/support">Support</a></li>
           <li><a href="/privacy">Privacy</a></li>
@@ -39,5 +48,7 @@
       <a class="pill-link" href="/privacy">Privacy Policy</a>
     </div>
   </main>
+
+  <script src="/js/app.js" defer></script>
 </body>
 </html>

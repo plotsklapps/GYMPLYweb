@@ -128,8 +128,13 @@
       : [];
 
     function getStep() {
-      if (!slides.length) return 300;
-      return slides[0].getBoundingClientRect().width + 22;
+      if (slides.length > 1) {
+        return slides[1].offsetLeft - slides[0].offsetLeft;
+      }
+      if (slides.length === 1) {
+        return slides[0].getBoundingClientRect().width;
+      }
+      return 300;
     }
 
     function setActiveDot(index) {
