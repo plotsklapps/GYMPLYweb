@@ -1,72 +1,11 @@
 /* ==========================================================================
-   GYMPLY. — Cookieless Firebase Analytics (GA4 Consent Mode v2) & UI Helpers
+   GYMPLY. — UI Helpers (Zero Tracking, Zero Cookies, Zero External Scripts)
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  // 1. Cookieless Firebase Analytics (Measurement ID from Firebase project gymplyweb)
-  // Consent Mode v2 with analytics_storage/ad_storage denied prevents _ga cookies
-  // while still sending anonymous cookieless pageview, referrer, and click pings.
-  var GA_ID = 'G-02DW4XHSJD';
-  window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
-  window.gtag = gtag;
-
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'denied',
-    functionality_storage: 'denied',
-    personalization_storage: 'denied',
-    security_storage: 'granted'
-  });
-
-  gtag('js', new Date());
-  gtag('config', GA_ID, {
-    client_storage: 'none',
-    anonymize_ip: true,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
-
-  var gaScript = document.createElement('script');
-  gaScript.async = true;
-  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-  document.head.appendChild(gaScript);
-
-  function trackEvent(eventName, params) {
-    try {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', eventName, params || {});
-      }
-    } catch (_) {
-      // Never break user interactions if analytics is blocked
-    }
-  }
-
-  // Track declarative data-track click events across all pages
-  document.addEventListener('click', function (event) {
-    var target = event.target.closest('[data-track]');
-    if (!target) return;
-
-    var eventName = target.getAttribute('data-track') || 'ui_click';
-    var badgeType = target.getAttribute('data-badge') || undefined;
-    var sourceSection = target.getAttribute('data-source') || undefined;
-    var action = target.getAttribute('data-action') || undefined;
-
-    var payload = {};
-    if (badgeType) payload.badge_type = badgeType;
-    if (sourceSection) payload.source_screen = sourceSection;
-    if (action) payload.action = action;
-
-    trackEvent(eventName, payload);
-  });
-
-  // 2. Mobile Navigation Toggle
+  // 1. Mobile Navigation Toggle
   var navToggle = document.querySelector('.nav-toggle');
   var navLinks = document.querySelector('.nav-links');
   if (navToggle && navLinks) {
@@ -84,7 +23,7 @@
     });
   }
 
-  // 3. Modals (<dialog>) — GitHub options & iOS Coming Soon
+  // 2. Modals (<dialog>) — GitHub options & iOS Coming Soon
   function bindDialog(triggerSelector, dialogId) {
     var dialog = document.getElementById(dialogId);
     if (!dialog) return;
@@ -115,7 +54,7 @@
   bindDialog('[data-open-modal="github-modal"]', 'github-modal');
   bindDialog('[data-open-modal="ios-modal"]', 'ios-modal');
 
-  // 4. Screenshots Carousel & Lightbox
+  // 3. Screenshots Carousel & Lightbox
   var track = document.getElementById('screenshots-track');
   var prevBtn = document.getElementById('carousel-prev');
   var nextBtn = document.getElementById('carousel-next');
@@ -193,7 +132,6 @@
           lightboxImg.src = img.getAttribute('src');
           lightboxImg.alt = img.getAttribute('alt') || 'GYMPLY App Screenshot';
           lightboxCaption.textContent = btn.getAttribute('data-caption') || 'GYMPLY.';
-          trackEvent('screenshot_zoom', { caption: lightboxCaption.textContent });
           if (typeof lightbox.showModal === 'function') {
             lightbox.showModal();
           }
