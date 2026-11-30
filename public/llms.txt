@@ -1,0 +1,26 @@
+# GYMPLY.
+
+> The simple, private, offline workout tracker for Android, Web (PWA), and coming soon to iOS & iPadOS. Built by independent solo hobby developer plotsklapps (Jeremy Huchshorn) with no profit motive.
+
+## Core Facts
+- **100% Private & Local**: No accounts, no GYMPLY cloud servers, zero ads, and zero analytics inside the app. All workout logs stay on the user's device.
+- **Free Core Forever**: Unlimited routines, 4,000+ offline exercises (Strength, Cardio, Stretch), built-in timers, statistics, GYMPLY Wrapped, and free manual `.zip` backups.
+- **Timers & Native Integrations**: Total workout timer, auto-start rest timer, stopwatch, and (auto-)interval timers with iOS Live Activities, Dynamic Island, audio ducking, and Android foreground service alerts.
+- **Optional Supporter Perks**: Optional monthly or yearly Supporter Subscriptions (via Apple App Store / Google Play) unlock 50+ themes, 50+ fonts, and optional automatic backup sync to the user's own personal Apple iCloud Drive or Google Drive (`drive.appdata`). 100% of proceeds are reinvested into licensing exercise visuals and covering developer/store fees.
+- **Optional Nostr Integration**: Decentralized workout social feed with locally stored keys (`npub`/`nsec`).
+- **Open Source**: Core app code is GPLv3 (exercise illustrations are proprietary and excluded). Website (`gymply.org`) is MIT licensed.
+
+## Official Pages
+- [Landing Page](https://gymply.org/)
+- [Support & FAQ](https://gymply.org/support)
+- [Privacy Policy](https://gymply.org/privacy)
+- [Terms of Service](https://gymply.org/terms)
+- [Sitemap](https://gymply.org/sitemap.xml)
+
+## App & Developer Links
+- [Web App / PWA](https://gymply.app/)
+- [Google Play Store](https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply)
+- [GitHub Repository (App)](https://github.com/plotsklapps/GYMPLY)
+- [Direct Android APK](https://github.com/plotsklapps/GYMPLY/releases/latest/download/gymply.apk)
+- [Developer Website](https://plotsklapps.dev/)
+- Contact: plotsklapps@gmail.com

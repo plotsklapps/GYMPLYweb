@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GYMPLY. — Simple, Private, Offline Workout Tracker</title>
+  <meta name="description"
+    content="GYMPLY. is an open-source, ad-free, privacy-first offline workout tracker for Android, Web, and coming soon to iOS. 4,000+ offline exercises, unlimited routines, Live Activities, GYMPLY Wrapped, and optional Nostr integration.">
+  <meta name="keywords"
+    content="GYMPLY, workout tracker, offline gym app, privacy fitness tracker, open source workout log, no ads workout app, 4000 exercises, gym timer, Live Activities workout, Nostr fitness, Android workout tracker, iOS workout tracker">
+  <meta name="author" content="plotsklapps (Jeremy Huchshorn)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#FCB075">
+  <link rel="canonical" href="https://gymply.org/">
+
+  <!-- Ready to uncomment once iOS App Store review is approved (App ID: 6838297970) -->
+  <!-- <meta name="apple-itunes-app" content="app-id=6838297970"> -->
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gymply.org/">
+  <meta property="og:site_name" content="GYMPLY.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="GYMPLY. — Simple, Private, Offline Workout Tracker">
+  <meta property="og:description"
+    content="Open-source, local-only workout logging. Zero ads, no accounts, 4,000+ offline exercises, Live Activities, GYMPLY Wrapped, and optional Nostr sharing.">
+  <meta property="og:image" content="https://gymply.org/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GYMPLY. logo on black background">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@plotsklapps">
+  <meta name="twitter:creator" content="@plotsklapps">
+  <meta name="twitter:title" content="GYMPLY. — Simple, Private, Offline Workout Tracker">
+  <meta name="twitter:description"
+    content="Open-source, local-only workout logging. Zero ads, no accounts, 4,000+ offline exercises, Live Activities, and optional Nostr sharing.">
+  <meta name="twitter:image" content="https://gymply.org/assets/images/og-image.png">
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/icons/Icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Preload Local Display Fonts -->
+  <link rel="preload" href="/assets/fonts/bebasneue.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/teko.ttf" as="font" type="font/ttf" crossorigin>
+
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "GYMPLY.",
+      "alternateName": "GYMPLY",
+      "operatingSystem": "Android, Web, iOS",
+      "applicationCategory": "HealthApplication",
+      "softwareRequirements": "Works 100% offline",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "48",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Rishav" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "reviewBody": "I really like the app and the offline functionality. Local storage and total privacy!"
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Harith" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "reviewBody": "What I like most is how well the workouts are organized and categorized. All data stays on my device, it is easy and intuitive to use."
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Kim" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "reviewBody": "Great app, everything works as you would expect. Good to know that privacy is well secured. Recommended for tracking your workouts."
+        }
+      ],
+      "description": "GYMPLY. is a minimalist, open-source, ad-free offline workout tracker with 4,000+ exercises, unlimited routines, workout and interval timers, visual muscle heatmaps, GYMPLY Wrapped, and optional Nostr integration.",
+      "url": "https://gymply.org/",
+      "image": "https://gymply.org/assets/images/og-image.png",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply",
+      "sameAs": [
+        "https://github.com/plotsklapps/GYMPLY",
+        "https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply",
+        "https://gymply.app",
+        "https://x.com/@plotsklapps"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Jeremy Huchshorn",
+        "alternateName": "plotsklapps",
+        "url": "https://plotsklapps.dev"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GYMPLY.",
+      "url": "https://gymply.org/"
+    }
+  ]
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/" aria-label="GYMPLY Home">
+        <img src="/assets/images/gymplylogo.png" alt="GYMPLY emblem" width="32" height="32">
+        <span>GYMPLY.</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="primary-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="#exercises">Exercises</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li>
+            <a class="nav-cta" href="https://gymply.app" target="_blank" rel="noopener noreferrer"
+              data-track="badge_click" data-badge="web_pwa" data-source="navbar">
+              Web App
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <img src="/assets/images/gymplylogo.png" alt="" width="24" height="24" aria-hidden="true">
+          <span>OPEN SOURCE &bull; FREE CORE FOREVER &bull; 0% ADS &bull; LOCAL ONLY &bull; NO ACCOUNT</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">GYMPLY.</h1>
+
+        <p class="hero-subtitle">The Simple, Private, Offline Workout Tracker</p>
+        <p class="hero-description">
+          Track strength, cardio, and stretch sessions with 4,000+ offline exercises, unlimited routines, built-in
+          timers, and visual statistics. Your workout data stays on your device &mdash; always.
+        </p>
+
+        <div class="store-badges" aria-label="Download and launch options">
+          <button type="button" class="store-badge-btn" data-open-modal="github-modal" data-track="badge_click"
+            data-badge="github" data-source="hero" aria-label="Open GitHub options: Direct Android APK or Source Code">
+            <img src="/assets/images/githublogo.png" alt="Get it on GitHub" width="168" height="50">
+          </button>
+
+          <a class="store-badge-btn" href="https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply"
+            target="_blank" rel="noopener noreferrer" data-track="badge_click" data-badge="play_store"
+            data-source="hero" aria-label="Get GYMPLY on Google Play">
+            <img src="/assets/images/googlelogo.png" alt="Get it on Google Play" width="168" height="50">
+          </a>
+
+          <!--
+            Ready to swap once Apple App Store review is approved (App ID: 6838297970):
+            <a class="store-badge-btn"
+               href="https://apps.apple.com/app/id6838297970"
+               target="_blank" rel="noopener noreferrer"
+               data-track="badge_click" data-badge="app_store" data-source="hero"
+               aria-label="Download GYMPLY on the App Store">
+              <img src="/assets/images/applelogo.png" alt="Download on the App Store" width="168" height="50">
+            </a>
+          -->
+          <button type="button" class="ios-coming-soon-btn" data-open-modal="ios-modal" data-track="badge_click_wip"
+            data-badge="app_store_ios" data-source="hero"
+            aria-label="iOS and iPadOS version coming soon on the App Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z" />
+            </svg>
+            <span class="ios-coming-soon-text">
+              <span class="ios-coming-soon-eyebrow">Coming Soon</span>
+              <span class="ios-coming-soon-main">iOS &amp; iPadOS</span>
+            </span>
+          </button>
+
+          <a class="store-badge-btn" href="https://gymply.app" target="_blank" rel="noopener noreferrer"
+            data-track="badge_click" data-badge="web_pwa" data-source="hero" aria-label="Launch GYMPLY Web App PWA">
+            <img src="/assets/images/launchPWA.png" alt="Launch as Web App" width="165" height="50">
+          </a>
+        </div>
+
+        <a class="scroll-cue" href="#exercises" aria-label="Scroll to explore exercises">
+          <span>Scroll to explore</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: Minimalist Offline Workout Tracker + 4,000+ Exercise Library -->
+    <section id="exercises" class="section" aria-labelledby="exercises-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="exercises-heading" class="section-title">MINIMALIST</h2>
+          <p class="section-subtitle">OFFLINE WORKOUT TRACKER</p>
+          <p class="section-lead">
+            Filter by muscle group, equipment, or training style &mdash; Strength, Cardio, and Stretch &mdash; with
+            clear instructional visuals available 100% offline, even in basement gyms with zero signal.
+          </p>
+        </div>
+
+        <div class="exercise-grid">
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/barbell-bench-press.webp" alt="Barbell Bench Press exercise illustration"
+              width="280" height="175" loading="lazy">
+            <h3 class="exercise-card-title">Barbell Bench Press</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/barbell-deadlift.webp" alt="Barbell Deadlift exercise illustration"
+              width="280" height="175" loading="lazy">
+            <h3 class="exercise-card-title">Barbell Deadlift</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/barbell-squat.webp" alt="Barbell Squat exercise illustration" width="280"
+              height="175" loading="lazy">
+            <h3 class="exercise-card-title">Barbell Squat</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/cable-crossover.webp" alt="Cable Crossover exercise illustration"
+              width="280" height="175" loading="lazy">
+            <h3 class="exercise-card-title">Cable Crossover</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/dumbbell-press.webp" alt="Dumbbell Press exercise illustration"
+              width="280" height="175" loading="lazy">
+            <h3 class="exercise-card-title">Dumbbell Press</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/dumbbell-fly.webp" alt="Dumbbell Fly exercise illustration" width="280"
+              height="175" loading="lazy">
+            <h3 class="exercise-card-title">Dumbbell Fly</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/ezbar-curl.webp" alt="EZ-Bar Curl exercise illustration" width="280"
+              height="175" loading="lazy">
+            <h3 class="exercise-card-title">EZ-Bar Curl</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/triceps-pushdown.webp" alt="Triceps Pushdown exercise illustration"
+              width="280" height="175" loading="lazy">
+            <h3 class="exercise-card-title">Triceps Pushdown</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/leg-extension.webp" alt="Leg Extension exercise illustration" width="280"
+              height="175" loading="lazy">
+            <h3 class="exercise-card-title">Leg Extension</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/leg-curl.webp" alt="Leg Curl exercise illustration" width="280"
+              height="175" loading="lazy">
+            <h3 class="exercise-card-title">Leg Curl</h3>
+          </article>
+          <article class="exercise-card">
+            <img src="/assets/images/exercises/leg-raise.webp" alt="Leg Raise exercise illustration" width="280"
+              height="175" loading="lazy">
+            <h3 class="exercise-card-title">Leg Raise</h3>
+          </article>
+          <article class="exercise-card exercise-card--highlight">
+            <span class="highlight-number">4,000+</span>
+            <span class="highlight-label">Offline Exercises<br>Strength &bull; Cardio &bull; Stretch</span>
+          </article>
+        </div>
+
+        <p class="exercise-meta">
+          Favorites first, instant search &amp; filters, custom exercise notes, and unlimited saved routines &mdash; all
+          included for free.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Core Pillars -->
+    <section id="features" class="section" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="features-heading" class="section-title">BUILT FOR LIFTERS</h2>
+          <p class="section-subtitle">ZERO BLOAT. ZERO TRACKING. FULL CONTROL.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>100% PRIVATE</h3>
+            <p>No GYMPLY servers, no accounts, no sign-ups, and zero analytics or ad SDKs inside the app. Your logs,
+              body metrics, and photos stay on your device.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z">
+                </path>
+              </svg>
+            </div>
+            <h3>FREE CORE FOREVER</h3>
+            <p>Unlimited routines, 4,000+ exercises, timers, statistics, and full manual <code>.zip</code> backups are
+              100% free with zero ads and no artificial limits.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8"></circle>
+                <path d="M12 9v4l2 2"></path>
+                <path d="M9 2h6"></path>
+              </svg>
+            </div>
+            <h3>TIMERS &amp; LIVE ACTIVITIES</h3>
+            <p>Total workout timer, auto-start rest timer, stopwatch, and (auto-)interval timers with iOS Live
+              Activities, Dynamic Island, Android foreground alerts, and audio ducking.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <h3>INSIGHTS &amp; WRAPPED</h3>
+            <p>Interactive front &amp; back muscle activation heatmaps, automatic Personal Records (PRs), volume trends,
+              and Weekly, Monthly &amp; Yearly GYMPLY Wrapped reviews.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>BIG BUTTON GYM UI</h3>
+            <p>Oversized controls built for the gym floor, Light &amp; Dark mode, kg/lbs toggle, 3 free themes and
+              fonts, plus instant set logging with your previous session history.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </div>
+            <h3>OPTIONAL NOSTR FEED</h3>
+            <p>Share workouts and photos on a decentralized Nostr feed entirely on your own terms. No central servers
+              &mdash; your cryptographic keys stay securely on your device.</p>
+          </article>
+        </div>
+
+        <div class="supporter-callout">
+          <div>
+            <h3>TRANSPARENT, NON-PROFIT HOBBY PROJECT</h3>
+            <p>
+              GYMPLY. is built by an independent solo developer with no profit motive. Optional <strong>Supporter
+                Subscriptions</strong> unlock 50+ themes, 50+ fonts, and optional automatic Cloud Backup Sync to your
+              own personal <strong>Apple iCloud</strong> or <strong>Google Drive</strong> &mdash; and 100% of proceeds
+              flow straight back into licensing new exercise visuals and covering developer &amp; store fees.
+            </p>
+          </div>
+          <div class="supporter-callout-links">
+            <a class="pill-link" href="/privacy">Privacy Policy</a>
+            <a class="pill-link" href="/terms">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Screenshots Showcase -->
+    <section id="screenshots" class="section" aria-labelledby="screenshots-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="screenshots-heading" class="section-title">EXPERIENCE GYMPLY.</h2>
+          <p class="section-subtitle">DESIGNED FOR FOCUS BETWEEN SETS</p>
+          <p class="section-lead">Swipe through the interface or click any screenshot to view it full-size.</p>
+        </div>
+
+        <div class="carousel-wrapper">
+          <div id="screenshots-track" class="carousel-track" role="region" aria-label="GYMPLY app screenshots">
+            <figure class="screenshot-slide">
+              <button type="button" class="screenshot-trigger"
+                data-caption="Timer Focused, Yearly Progress & Muscle Heatmap"
+                aria-label="Zoom screenshot: Timer Focused, Yearly Progress and Muscle Heatmap">
+                <img src="/assets/images/screenshots/screenshot-1.jpg"
+                  alt="GYMPLY app home screen showing workout timer, rest timer, yearly progress dots, and muscle activation heatmap"
+                  width="630" height="1368" loading="lazy">
+              </button>
+              <figcaption class="screenshot-caption">
+                <h3>100% FREE &amp; 0% ADS</h3>
+                <p>Timer focused with yearly consistency &amp; muscle heatmap.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="screenshot-slide">
+              <button type="button" class="screenshot-trigger" data-caption="4,000+ Offline Exercises"
+                aria-label="Zoom screenshot: 4,000+ Offline Exercises">
+                <img src="/assets/images/screenshots/screenshot-2.jpg"
+                  alt="GYMPLY exercise library with search, muscle group filters, equipment filters, favorites, and visual exercise previews"
+                  width="630" height="1368" loading="lazy">
+              </button>
+              <figcaption class="screenshot-caption">
+                <h3>4,000+ EXERCISES</h3>
+                <p>Filter, search, pin favorites first, and tap to log.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="screenshot-slide">
+              <button type="button" class="screenshot-trigger" data-caption="Big Button Interface"
+                aria-label="Zoom screenshot: Big Button Interface">
+                <img src="/assets/images/screenshots/screenshot-3.jpg"
+                  alt="GYMPLY big button workout logging screen with exercise visuals, oversized weight and reps controls, and set history"
+                  width="630" height="1368" loading="lazy">
+              </button>
+              <figcaption class="screenshot-caption">
+                <h3>BIG BUTTON INTERFACE</h3>
+                <p>Gym-floor friendly controls for fast weight &amp; rep logging.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="screenshot-slide">
+              <button type="button" class="screenshot-trigger" data-caption="Stopwatch & Interval Timers"
+                aria-label="Zoom screenshot: Stopwatch and Interval Timers">
+                <img src="/assets/images/screenshots/screenshot-4.jpg"
+                  alt="GYMPLY cardio and stretch timer interface with stopwatch, auto-interval timer, rest timer, and calorie tracking"
+                  width="630" height="1368" loading="lazy">
+              </button>
+              <figcaption class="screenshot-caption">
+                <h3>STOPWATCH &amp; INTERVALS</h3>
+                <p>Dedicated cardio &amp; stretch mode with auto-interval alerts.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="screenshot-slide">
+              <button type="button" class="screenshot-trigger" data-caption="GYMPLY Wrapped — Year in Review"
+                aria-label="Zoom screenshot: GYMPLY Wrapped Year in Review">
+                <img src="/assets/images/screenshots/screenshot-5.jpg"
+                  alt="GYMPLY Wrapped Year in Review screen showing total workouts, volume lifted, sets, reps, busiest month, and yearly muscle activation"
+                  width="630" height="1368" loading="lazy">
+              </button>
+              <figcaption class="screenshot-caption">
+                <h3>GYMPLY WRAPPED</h3>
+                <p>Track long-term volume, busiest months &amp; yearly muscle focus.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="screenshot-slide">
+              <button type="button" class="screenshot-trigger" data-caption="Optional Nostr Social Feed"
+                aria-label="Zoom screenshot: Optional Nostr Social Feed">
+                <img src="/assets/images/screenshots/screenshot-6.jpg"
+                  alt="GYMPLY optional decentralized Nostr workout feed displaying shared gym photos, workout stats, and notes"
+                  width="630" height="1368" loading="lazy">
+              </button>
+              <figcaption class="screenshot-caption">
+                <h3>NOSTR SOCIAL FEED</h3>
+                <p>Optional decentralized sharing with locally stored keys.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="screenshot-slide">
+              <button type="button" class="screenshot-trigger" data-caption="Customize, Themes & Backup"
+                aria-label="Zoom screenshot: Customize, Themes and Backup">
+                <img src="/assets/images/screenshots/screenshot-7.jpg"
+                  alt="GYMPLY app settings screen in light mode showing keep screen on, dark and light toggle, kg or lbs toggle, auto-start rest timer, themes, and fonts"
+                  width="630" height="1368" loading="lazy">
+              </button>
+              <figcaption class="screenshot-caption">
+                <h3>CUSTOMIZE &amp; BACKUP</h3>
+                <p>Light/Dark mode, themes, fonts, and backup &amp; restore.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="carousel-controls">
+            <button id="carousel-prev" class="carousel-btn" type="button" aria-label="Previous screenshot">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div id="carousel-dots" class="carousel-dots" aria-label="Slide indicators">
+              <button type="button" class="carousel-dot is-active" aria-label="View screenshot 1"
+                aria-current="true"></button>
+              <button type="button" class="carousel-dot" aria-label="View screenshot 2" aria-current="false"></button>
+              <button type="button" class="carousel-dot" aria-label="View screenshot 3" aria-current="false"></button>
+              <button type="button" class="carousel-dot" aria-label="View screenshot 4" aria-current="false"></button>
+              <button type="button" class="carousel-dot" aria-label="View screenshot 5" aria-current="false"></button>
+              <button type="button" class="carousel-dot" aria-label="View screenshot 6" aria-current="false"></button>
+              <button type="button" class="carousel-dot" aria-label="View screenshot 7" aria-current="false"></button>
+            </div>
+
+            <button id="carousel-next" class="carousel-btn" type="button" aria-label="Next screenshot">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="store-badges section-cta">
+          <button type="button" class="store-badge-btn" data-open-modal="github-modal" data-track="badge_click"
+            data-badge="github" data-source="screenshots" aria-label="Open GitHub options">
+            <img src="/assets/images/githublogo.png" alt="Get it on GitHub" width="168" height="50" loading="lazy">
+          </button>
+
+          <a class="store-badge-btn" href="https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply"
+            target="_blank" rel="noopener noreferrer" data-track="badge_click" data-badge="play_store"
+            data-source="screenshots" aria-label="Get GYMPLY on Google Play">
+            <img src="/assets/images/googlelogo.png" alt="Get it on Google Play" width="168" height="50" loading="lazy">
+          </a>
+
+          <button type="button" class="ios-coming-soon-btn" data-open-modal="ios-modal" data-track="badge_click_wip"
+            data-badge="app_store_ios" data-source="screenshots" aria-label="iOS and iPadOS version coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z" />
+            </svg>
+            <span class="ios-coming-soon-text">
+              <span class="ios-coming-soon-eyebrow">Coming Soon</span>
+              <span class="ios-coming-soon-main">iOS &amp; iPadOS</span>
+            </span>
+          </button>
+
+          <a class="store-badge-btn" href="https://gymply.app" target="_blank" rel="noopener noreferrer"
+            data-track="badge_click" data-badge="web_pwa" data-source="screenshots" aria-label="Launch GYMPLY Web App">
+            <img src="/assets/images/launchPWA.png" alt="Launch as Web App" width="165" height="50" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: User Reviews -->
+    <section id="reviews" class="section" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="reviews-heading" class="section-title">REVIEWS</h2>
+          <p class="section-subtitle">5-STAR FEEDBACK FROM GYMPLY USERS</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <header class="review-header">
+              <div class="review-avatar" aria-hidden="true">R</div>
+              <div>
+                <h3 class="review-name">Rishav</h3>
+                <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+            </header>
+            <blockquote class="review-quote">
+              &ldquo;I really like the app and the offline functionality. I would appreciate a way to save workouts
+              instead of adding them every time. Also, an option to toggle between pounds and kilograms would be great;
+              I currently have to use the handy calculator every time I enter my weight.&rdquo;
+            </blockquote>
+            <div class="dev-response">
+              <div class="dev-response-head">
+                <img src="/assets/images/gymplylogo.png" alt="" width="20" height="20" aria-hidden="true">
+                <span>DEVELOPER RESPONSE</span>
+              </div>
+              <p>
+                Hi! Thanks for the great feedback, appreciate it a lot! To reuse your workouts: copy any workout from
+                your calendar, with or without the weights/reps/duration data (or save unlimited routines). About the
+                weights: this kg/lbs toggle has been added! Thank you for your valuable feedback!
+              </p>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <header class="review-header">
+              <div class="review-avatar" aria-hidden="true">H</div>
+              <div>
+                <h3 class="review-name">Harith</h3>
+                <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+            </header>
+            <blockquote class="review-quote">
+              &ldquo;What I like most is how well the workouts are organized and categorized. All data stays on my
+              device, it is easy and intuitive to use.&rdquo;
+            </blockquote>
+            <div class="dev-response">
+              <div class="dev-response-head">
+                <img src="/assets/images/gymplylogo.png" alt="" width="20" height="20" aria-hidden="true">
+                <span>DEVELOPER RESPONSE</span>
+              </div>
+              <p>
+                Thank you so much for your great review! Good to hear the privacy-friendly approach of GYMPLY works well
+                for you. I&apos;ll keep improving GYMPLY, enjoy your workouts!
+              </p>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <header class="review-header">
+              <div class="review-avatar" aria-hidden="true">K</div>
+              <div>
+                <h3 class="review-name">Kim</h3>
+                <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+            </header>
+            <blockquote class="review-quote">
+              &ldquo;Great app, everything works as you would expect. Good to know that privacy is well secured.
+              Recommended for tracking your workouts. Also nice to get inspiration for other exercises!&rdquo;
+            </blockquote>
+            <div class="dev-response">
+              <div class="dev-response-head">
+                <img src="/assets/images/gymplylogo.png" alt="" width="20" height="20" aria-hidden="true">
+                <span>DEVELOPER RESPONSE</span>
+              </div>
+              <p>
+                Thank you for your great review! Good to hear that everything works and that the privacy-friendly
+                approach is appreciated. Good luck with your workouts!
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="store-badges section-cta">
+          <button type="button" class="store-badge-btn" data-open-modal="github-modal" data-track="badge_click"
+            data-badge="github" data-source="reviews" aria-label="Open GitHub options">
+            <img src="/assets/images/githublogo.png" alt="Get it on GitHub" width="168" height="50" loading="lazy">
+          </button>
+
+          <a class="store-badge-btn" href="https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply"
+            target="_blank" rel="noopener noreferrer" data-track="badge_click" data-badge="play_store"
+            data-source="reviews" aria-label="Get GYMPLY on Google Play">
+            <img src="/assets/images/googlelogo.png" alt="Get it on Google Play" width="168" height="50" loading="lazy">
+          </a>
+
+          <button type="button" class="ios-coming-soon-btn" data-open-modal="ios-modal" data-track="badge_click_wip"
+            data-badge="app_store_ios" data-source="reviews" aria-label="iOS and iPadOS version coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.86-1 2.97 1.07.08 2.15-.53 2.82-1.34z" />
+            </svg>
+            <span class="ios-coming-soon-text">
+              <span class="ios-coming-soon-eyebrow">Coming Soon</span>
+              <span class="ios-coming-soon-main">iOS &amp; iPadOS</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-link" href="/">
+            <img src="/assets/images/gymplylogo.png" alt="GYMPLY emblem" width="32" height="32">
+            <span>GYMPLY.</span>
+          </a>
+          <p>
+            The simple, private, offline workout tracker. Open-source core, zero ads, no accounts, and 100% local
+            storage.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>GET GYMPLY</h3>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply" target="_blank"
+                rel="noopener noreferrer">Google Play (Android)</a></li>
+            <li><a href="https://github.com/plotsklapps/GYMPLY/releases/latest/download/gymply.apk" target="_blank"
+                rel="noopener noreferrer">Direct Android APK</a></li>
+            <li><a href="https://gymply.app" target="_blank" rel="noopener noreferrer">Web App / PWA (gymply.app)</a>
+            </li>
+            <li><a href="https://github.com/plotsklapps/GYMPLY" target="_blank" rel="noopener noreferrer">App Source
+                Code (GitHub)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>SUPPORT &amp; LEGAL</h3>
+          <ul>
+            <li><a href="/support">Support &amp; FAQ</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="https://github.com/plotsklapps/GYMPLY/issues" target="_blank" rel="noopener noreferrer">Report
+                an Issue</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>DEVELOPER</h3>
+          <ul>
+            <li><a href="https://plotsklapps.dev" target="_blank" rel="noopener noreferrer">plotsklapps (Jeremy
+                Huchshorn)</a></li>
+            <li><a href="mailto:plotsklapps@gmail.com">plotsklapps@gmail.com</a></li>
+            <li><a href="https://github.com/plotsklapps" target="_blank" rel="noopener noreferrer">GitHub
+                (@plotsklapps)</a></li>
+            <li><a href="https://x.com/@plotsklapps" target="_blank" rel="noopener noreferrer">X (@plotsklapps)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 plotsklapps (Jeremy Huchshorn). GYMPLY. App under GPLv3 (exercise visuals proprietary) &bull;
+          Website under MIT License.</span>
+        <span>Your data stays on your device. Always.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GitHub Options Modal -->
+  <dialog id="github-modal" class="gymply-modal" aria-labelledby="github-modal-title">
+    <div class="modal-body">
+      <div class="modal-header">
+        <h2 id="github-modal-title">GYMPLY ON GITHUB</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <p>GYMPLY is open source (GPLv3), ad-free, and built transparently. What would you like to do?</p>
+      <div class="modal-options">
+        <a class="modal-option" href="https://github.com/plotsklapps/GYMPLY/releases/latest/download/gymply.apk"
+          target="_blank" rel="noopener noreferrer" data-track="github_dialog_action" data-action="download_apk">
+          <span>
+            <span class="modal-option-title">DOWNLOAD DIRECT APK</span>
+            <span class="modal-option-sub">Get the latest Android release (.apk)</span>
+          </span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="modal-option" href="https://github.com/plotsklapps/GYMPLY" target="_blank" rel="noopener noreferrer"
+          data-track="github_dialog_action" data-action="view_source">
+          <span>
+            <span class="modal-option-title">VISIT GITHUB REPOSITORY</span>
+            <span class="modal-option-sub">View source code, docs &amp; contribute</span>
+          </span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- iOS Coming Soon Modal -->
+  <dialog id="ios-modal" class="gymply-modal" aria-labelledby="ios-modal-title">
+    <div class="modal-body">
+      <div class="modal-header">
+        <h2 id="ios-modal-title">iOS &amp; iPadOS COMING SOON</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <p>
+        GYMPLY for iPhone and iPad &mdash; including Live Activities, Dynamic Island timers, and optional private iCloud
+        backup sync &mdash; is currently preparing for App Store release.
+      </p>
+      <p>
+        In the meantime, you can try GYMPLY right now in Safari via the Web App (PWA) at <a href="https://gymply.app"
+          target="_blank" rel="noopener noreferrer">gymply.app</a> or follow updates on <a
+          href="https://github.com/plotsklapps/GYMPLY" target="_blank" rel="noopener noreferrer">GitHub</a>.
+      </p>
+      <div class="modal-options">
+        <a class="modal-option" href="https://gymply.app" target="_blank" rel="noopener noreferrer"
+          data-track="badge_click" data-badge="web_pwa" data-source="ios_modal">
+          <span>
+            <span class="modal-option-title">TRY THE WEB APP NOW</span>
+            <span class="modal-option-sub">Open gymply.app directly in your browser</span>
+          </span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Screenshot Lightbox -->
+  <dialog id="screenshot-lightbox" class="lightbox-modal" aria-label="Screenshot preview">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption" class="lightbox-caption"></span>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close preview">&times;</button>
+    </div>
+  </dialog>
+
+  <script src="/js/app.js" defer></script>
+</body>
+
+</html>
