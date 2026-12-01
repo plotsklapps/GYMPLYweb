@@ -1,6 +1,6 @@
 # GYMPLY.
 
-> The simple, private, offline workout tracker for Android, Web (PWA), and coming soon to iOS & iPadOS. Built by independent solo hobby developer plotsklapps (Jeremy Huchshorn) with no profit motive.
+> The simple, private, offline workout tracker for iOS, iPadOS, Android, and Web (PWA). Built by independent solo hobby developer plotsklapps (Jeremy Huchshorn) with no profit motive.
 
 ## Core Facts
 - **100% Private & Local**: No accounts, no GYMPLY cloud servers, zero ads, and zero analytics inside the app or on gymply.org. All workout logs stay on the user's device.
@@ -19,8 +19,9 @@
 - [Sitemap](https://gymply.org/sitemap.xml)
 
 ## App & Developer Links
+- [Apple App Store (iOS & iPadOS)](https://apps.apple.com/app/id6838297970)
+- [Google Play Store (Android)](https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply)
 - [Web App / PWA](https://gymply.app/)
-- [Google Play Store](https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply)
 - [GitHub Repository (App)](https://github.com/plotsklapps/GYMPLY)
 - [Direct Android APK](https://github.com/plotsklapps/GYMPLY/releases/latest/download/gymply.apk)
 - [Developer Website](https://plotsklapps.dev/)

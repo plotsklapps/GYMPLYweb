@@ -4,7 +4,7 @@
 > Web App (PWA): https://gymply.app/
 > Android (Google Play): https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply
 > Direct Android APK: https://github.com/plotsklapps/GYMPLY/releases/latest/download/gymply.apk
-> iOS & iPadOS: Coming soon to the Apple App Store (App ID: 6838297970)
+> iOS & iPadOS (App Store): https://apps.apple.com/app/id6838297970
 > Source Code: https://github.com/plotsklapps/GYMPLY
 > Developer: plotsklapps (Jeremy Huchshorn) | https://plotsklapps.dev | plotsklapps@gmail.com
 

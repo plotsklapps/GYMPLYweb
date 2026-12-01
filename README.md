@@ -33,9 +33,11 @@ python3 -m http.server 5000 --directory public
 firebase deploy --only hosting
 ```
 
-## Going Live on the Apple App Store
+## Store Links
 
-Once iOS App Store review is approved (Apple App ID `6838297970`), uncomment the Apple Smart App Banner and the official App Store badge link (`https://apps.apple.com/app/id6838297970`) in `public/index.html` and redeploy.
+- **Apple App Store (iOS & iPadOS):** [apps.apple.com/app/id6838297970](https://apps.apple.com/app/id6838297970)
+- **Google Play (Android):** [play.google.com/store/apps/details?id=dev.plotsklapps.gymply](https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply)
+- **Web App / PWA:** [gymply.app](https://gymply.app)
 
 ## License
 

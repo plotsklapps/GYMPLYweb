@@ -23,7 +23,7 @@
     });
   }
 
-  // 2. Modals (<dialog>): GitHub options & iOS Coming Soon
+  // 2. Modals (<dialog>): GitHub options
   function bindDialog(triggerSelector, dialogId) {
     var dialog = document.getElementById(dialogId);
     if (!dialog) return;
@@ -52,7 +52,6 @@
   }
 
   bindDialog('[data-open-modal="github-modal"]', 'github-modal');
-  bindDialog('[data-open-modal="ios-modal"]', 'ios-modal');
 
   // 3. Screenshots Carousel & Lightbox
   var track = document.getElementById('screenshots-track');

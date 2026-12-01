@@ -15,8 +15,8 @@
   <link rel="canonical" href="https://gymply.org/">
   <link rel="alternate" type="text/plain" href="https://gymply.org/llms.txt" title="LLMs.txt">
 
-  <!-- Ready to uncomment once iOS App Store review is approved (App ID: 6838297970) -->
-  <!-- <meta name="apple-itunes-app" content="app-id=6838297970"> -->
+  <!-- Apple Smart App Banner (iOS Safari) -->
+  <meta name="apple-itunes-app" content="app-id=6838297970">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
@@ -122,8 +122,14 @@
       "description": "GYMPLY. is a minimalist, open-source, ad-free offline workout tracker with 4,000+ exercises, unlimited routines, workout and interval timers, visual muscle heatmaps, GYMPLY Wrapped, and optional Nostr integration.",
       "url": "https://gymply.org/",
       "image": "https://gymply.org/assets/images/og-image.png",
-      "downloadUrl": "https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply",
+      "downloadUrl": "https://apps.apple.com/app/id6838297970",
+      "installUrl": [
+        "https://apps.apple.com/app/id6838297970",
+        "https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply",
+        "https://gymply.app"
+      ],
       "sameAs": [
+        "https://apps.apple.com/app/id6838297970",
         "https://github.com/plotsklapps/GYMPLY",
         "https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply",
         "https://gymply.app",
@@ -213,19 +219,10 @@
             <img src="/assets/images/googlePlayBadge.png" alt="Get it on Google Play" width="168" height="50">
           </a>
 
-          <!--
-            Ready to swap once Apple App Store review is approved (App ID: 6838297970):
-            <a class="store-badge-btn"
-               href="https://apps.apple.com/app/id6838297970"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Download GYMPLY on the App Store">
-              <img src="/assets/images/appStoreBadge.svg" alt="Download on the App Store" width="150" height="50">
-            </a>
-          -->
-          <button type="button" class="store-badge-btn" data-open-modal="ios-modal"
-            aria-label="Download GYMPLY on the App Store (currently in review, coming soon)">
+          <a class="store-badge-btn" href="https://apps.apple.com/app/id6838297970" target="_blank"
+            rel="noopener noreferrer" aria-label="Download GYMPLY on the App Store">
             <img src="/assets/images/appStoreBadge.svg" alt="Download on the App Store" width="150" height="50">
-          </button>
+          </a>
 
           <a class="store-badge-btn" href="https://gymply.app" target="_blank" rel="noopener noreferrer"
             aria-label="Launch GYMPLY Web App PWA">
@@ -581,11 +578,11 @@
               loading="lazy">
           </a>
 
-          <button type="button" class="store-badge-btn" data-open-modal="ios-modal"
-            aria-label="Download GYMPLY on the App Store (currently in review, coming soon)">
+          <a class="store-badge-btn" href="https://apps.apple.com/app/id6838297970" target="_blank"
+            rel="noopener noreferrer" aria-label="Download GYMPLY on the App Store">
             <img src="/assets/images/appStoreBadge.svg" alt="Download on the App Store" width="150" height="50"
               loading="lazy">
-          </button>
+          </a>
 
           <a class="store-badge-btn" href="https://gymply.app" target="_blank" rel="noopener noreferrer"
             aria-label="Launch GYMPLY Web App">
@@ -690,11 +687,11 @@
               loading="lazy">
           </a>
 
-          <button type="button" class="store-badge-btn" data-open-modal="ios-modal"
-            aria-label="Download GYMPLY on the App Store (currently in review, coming soon)">
+          <a class="store-badge-btn" href="https://apps.apple.com/app/id6838297970" target="_blank"
+            rel="noopener noreferrer" aria-label="Download GYMPLY on the App Store">
             <img src="/assets/images/appStoreBadge.svg" alt="Download on the App Store" width="150" height="50"
               loading="lazy">
-          </button>
+          </a>
 
           <a class="store-badge-btn" href="https://gymply.app" target="_blank" rel="noopener noreferrer"
             aria-label="Launch GYMPLY Web App">
@@ -722,6 +719,8 @@
         <div class="footer-col">
           <h3>GET <span class="gymply-wordmark">GYMPLY.</span></h3>
           <ul>
+            <li><a href="https://apps.apple.com/app/id6838297970" target="_blank"
+                rel="noopener noreferrer">App Store (iOS &amp; iPadOS)</a></li>
             <li><a href="https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply" target="_blank"
                 rel="noopener noreferrer">Google Play (Android)</a></li>
             <li><a href="https://github.com/plotsklapps/GYMPLY/releases/latest/download/gymply.apk" target="_blank"
@@ -786,34 +785,6 @@
           <span>
             <span class="modal-option-title">VISIT GITHUB REPOSITORY</span>
             <span class="modal-option-sub">View source code, docs &amp; contribute</span>
-          </span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- iOS Coming Soon Modal -->
-  <dialog id="ios-modal" class="gymply-modal" aria-labelledby="ios-modal-title">
-    <div class="modal-body">
-      <div class="modal-header">
-        <h2 id="ios-modal-title">APP STORE REVIEW IN PROGRESS</h2>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
-      </div>
-      <p>
-        GYMPLY for iPhone and iPad, including Live Activities, Dynamic Island timers, and optional private iCloud
-        backup sync, is currently being reviewed by Apple for the App Store and will be available soon.
-      </p>
-      <p>
-        In the meantime, you can try GYMPLY right now in Safari via the Web App (PWA) at <a href="https://gymply.app"
-          target="_blank" rel="noopener noreferrer">gymply.app</a> or follow updates on <a
-          href="https://github.com/plotsklapps/GYMPLY" target="_blank" rel="noopener noreferrer">GitHub</a>.
-      </p>
-      <div class="modal-options">
-        <a class="modal-option" href="https://gymply.app" target="_blank" rel="noopener noreferrer">
-          <span>
-            <span class="modal-option-title">TRY THE WEB APP NOW</span>
-            <span class="modal-option-sub">Open gymply.app directly in your browser</span>
           </span>
           <span aria-hidden="true">&rarr;</span>
         </a>
