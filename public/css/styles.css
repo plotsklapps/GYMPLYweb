@@ -1,12 +1,12 @@
 /* ==========================================================================
-   GYMPLY. — Official Website Stylesheet
+   GYMPLY. | Official Website Stylesheet
    Minimalist. Private. Offline.
    ========================================================================== */
 
 @font-face {
   font-family: 'Bebas Neue';
   src: url('/assets/fonts/bebasneue.ttf') format('truetype');
-  font-weight: 400 700;
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -151,6 +151,13 @@ a:hover {
   line-height: 1;
 }
 
+.brand-link span,
+.gymply-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 .brand-link img {
   width: 32px;
   height: 32px;
@@ -268,6 +275,9 @@ a:hover {
 
 .hero-heading {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .hero-title {
@@ -275,6 +285,7 @@ a:hover {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(5.2rem, 21vw, 15.5rem);
+  font-weight: 700;
   line-height: 0.88;
   letter-spacing: 0.03em;
   color: var(--accent);
@@ -407,10 +418,13 @@ a:hover {
 }
 
 @keyframes bounce-down {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 0.6;
   }
+
   50% {
     transform: translateY(5px);
     opacity: 1;
@@ -506,23 +520,24 @@ a:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px 14px;
+  padding: 12px 10px;
 }
 
 .exercise-card--highlight .highlight-number {
   font-family: var(--font-display);
-  font-size: 3.1rem;
-  line-height: 0.92;
+  font-size: 2.7rem;
+  line-height: 0.9;
   color: #000;
 }
 
 .exercise-card--highlight .highlight-label {
   font-family: var(--font-sub);
-  font-size: 1.2rem;
-  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #111;
-  margin-top: 6px;
+  margin-top: 4px;
   font-weight: 600;
 }
 
@@ -596,10 +611,15 @@ a:hover {
   border-radius: var(--radius-md);
   padding: 24px 28px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 32px;
+}
+
+.supporter-callout>div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .supporter-callout h3 {
@@ -613,13 +633,14 @@ a:hover {
 .supporter-callout p {
   margin: 0;
   color: var(--text);
-  max-width: 780px;
   font-size: 0.96rem;
+  text-wrap: pretty;
 }
 
 .supporter-callout-links {
   display: flex;
-  gap: 14px;
+  gap: 12px;
+  flex-shrink: 0;
   flex-wrap: wrap;
 }
 
@@ -1326,6 +1347,7 @@ dialog.lightbox-modal::backdrop {
    ========================================================================== */
 
 @media (max-width: 960px) {
+
   .pillars-grid,
   .reviews-grid,
   .support-grid {
@@ -1343,6 +1365,12 @@ dialog.lightbox-modal::backdrop {
 
   .doc-toc {
     position: static;
+  }
+
+  .supporter-callout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 }
 
@@ -1419,40 +1447,20 @@ dialog.lightbox-modal::backdrop {
     margin-right: auto;
   }
 
-  .store-badge-btn,
-  .ios-coming-soon-btn {
+  .store-badge-btn {
     width: 100%;
-    height: auto;
-    aspect-ratio: 478 / 142;
+    height: 48px;
   }
 
   .store-badge-btn img {
     height: 100%;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
   }
 
-  .ios-coming-soon-btn {
-    padding: 0 10px;
-    justify-content: center;
-    gap: 7px;
-  }
-
-  .ios-coming-soon-btn svg {
-    width: 19px;
-    height: 19px;
-  }
-
-  .ios-coming-soon-main {
-    font-size: clamp(0.98rem, 3.8vw, 1.15rem);
-  }
-
-  .ios-coming-soon-eyebrow {
-    font-size: 0.6rem;
-  }
-
   /* Center the 3rd badge cleanly if a row ever has an odd count */
-  .store-badges > :last-child:nth-child(odd) {
+  .store-badges> :last-child:nth-child(odd) {
     grid-column: 1 / -1;
     width: calc(50% - 5px);
     justify-self: center;

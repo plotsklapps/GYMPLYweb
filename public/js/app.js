@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GYMPLY. — UI Helpers (Zero Tracking, Zero Cookies, Zero External Scripts)
+   GYMPLY. | UI Helpers (Zero Tracking, Zero Cookies, Zero External Scripts)
    ========================================================================== */
 
 (function () {
@@ -23,7 +23,7 @@
     });
   }
 
-  // 2. Modals (<dialog>) — GitHub options & iOS Coming Soon
+  // 2. Modals (<dialog>): GitHub options & iOS Coming Soon
   function bindDialog(triggerSelector, dialogId) {
     var dialog = document.getElementById(dialogId);
     if (!dialog) return;

@@ -1,4 +1,4 @@
-# GYMPLY. (gymply.org) — Open to all Search Engines & AI Crawlers
+# GYMPLY. (gymply.org): Open to all Search Engines & AI Crawlers
 User-agent: *
 Allow: /
 
