@@ -75,7 +75,7 @@ All core features remain 100% free forever. Users who want to support ongoing ma
 
 ## Privacy & Licensing Summary
 
-- **App Privacy Policy:** https://gymply.org/privacy (Zero personal data collected, zero trackers, and zero analytics in the app; gymply.org uses cookieless Umami analytics with zero cookies.)
+- **App Privacy Policy:** https://gymply.org/privacy (Zero personal data collected, zero trackers, and zero analytics in the app; gymply.org uses PostHog EU in strict cookieless mode with zero cookies.)
 - **Terms of Service:** https://gymply.org/terms (Includes Apple Standard EULA reference, Google Play Terms, health/fitness disclaimer, and Nostr user responsibility.)
 - **Support & FAQ:** https://gymply.org/support (Direct email `plotsklapps@gmail.com` and GitHub Issues at `https://github.com/plotsklapps/GYMPLY/issues`.)
 - **App License:** GNU General Public License v3.0 (GPLv3) for source code; exercise illustration assets are proprietary and excluded from the open-source license.

@@ -3,7 +3,7 @@
 > The simple, private, offline workout tracker for iOS, iPadOS, Android, and Web (PWA). Built by independent solo hobby developer plotsklapps (Jeremy Huchshorn) with no profit motive.
 
 ## Core Facts
-- **100% Private & Local**: No accounts, no GYMPLY cloud servers, zero ads, and zero analytics inside the app. All workout logs stay on the user's device. (The informational site gymply.org uses cookieless, privacy-first Umami analytics with zero cookies.)
+- **100% Private & Local**: No accounts, no GYMPLY cloud servers, zero ads, and zero analytics inside the app. All workout logs stay on the user's device. (The informational site gymply.org uses PostHog EU in strict cookieless mode with zero cookies.)
 - **Free Core Forever**: Unlimited routines, 4,000+ offline exercises (Strength, Cardio, Stretch), built-in timers, statistics, GYMPLY Wrapped, and free manual `.zip` backups.
 - **Timers & Native Integrations**: Total workout timer, auto-start rest timer, stopwatch, and (auto-)interval timers with iOS Live Activities, Dynamic Island, audio ducking, and Android foreground service alerts.
 - **Optional Supporter Perks**: Optional monthly or yearly Supporter Subscriptions (via Apple App Store / Google Play) unlock 50+ themes, 50+ fonts, and optional automatic backup sync to the user's own personal Apple iCloud Drive or Google Drive (`drive.appdata`). 100% of proceeds are reinvested into licensing exercise visuals and covering developer/store fees.

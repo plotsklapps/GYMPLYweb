@@ -30,7 +30,6 @@
   <link rel="apple-touch-icon" href="/icons/Icon-192.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/css/styles.css?v=7">
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="4019856e-b7b1-4cd5-b1ac-685493e82f58" data-domains="gymply.org,www.gymply.org"></script>
 
   <!-- BreadcrumbList Structured Data -->
   <script type="application/ld+json">
@@ -189,12 +188,12 @@
 
         <h2 id="website-privacy">7. WEBSITE PRIVACY (GYMPLY.ORG)</h2>
         <p>
-          The <strong>GYMPLY. app itself contains zero analytics and zero tracking</strong>. This informational website (<code>gymply.org</code>) uses <a href="https://umami.is" target="_blank" rel="noopener noreferrer">Umami</a>, an open-source, privacy-focused, cookieless analytics service, solely to measure anonymous aggregated traffic (visitor counts, countries, referrers, and download button clicks).
+          The <strong>GYMPLY. app itself contains zero analytics and zero tracking</strong>. This informational website (<code>gymply.org</code>) uses <a href="https://posthog.com" target="_blank" rel="noopener noreferrer">PostHog EU Cloud</a> in strict <strong>cookieless mode</strong> (<code>cookieless_mode: always</code>, <code>person_profiles: never</code>) solely to measure anonymous aggregated traffic (visitor counts, countries, referrers, and download button clicks).
         </p>
         <ul>
-          <li>No cookies, local storage tracking IDs, or advertising pixels are placed on your browser.</li>
-          <li>No IP addresses or personally identifiable information are stored or shared with third parties.</li>
-          <li>No cross-site tracking or profiling is performed, and all fonts and assets are self-hosted directly on <code>gymply.org</code>.</li>
+          <li>No cookies, <code>localStorage</code>, or <code>sessionStorage</code> tracking identifiers are placed on your browser.</li>
+          <li>No user profiles, session recordings, or cross-site ad trackers are enabled, and all analytics traffic stays within the EU (<code>eu.i.posthog.com</code>).</li>
+          <li>All fonts and website assets are self-hosted directly on <code>gymply.org</code>.</li>
         </ul>
 
         <h2 id="changes">8. CHANGES TO THIS POLICY</h2>
@@ -261,6 +260,6 @@
     </div>
   </footer>
 
-  <script src="/js/app.js?v=2" defer></script>
+  <script src="/js/app.js?v=3" defer></script>
 </body>
 </html>
