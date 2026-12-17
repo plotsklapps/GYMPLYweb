@@ -692,7 +692,7 @@ a:hover {
 
 .screenshot-slide {
   flex: 0 0 280px;
-  scroll-snap-align: center;
+  scroll-snap-align: start;
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -764,6 +764,12 @@ a:hover {
 .carousel-btn:hover {
   background: var(--accent);
   color: #000;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
 }
 
 .carousel-dots {
@@ -1517,6 +1523,7 @@ dialog.lightbox-modal::backdrop {
 
   .screenshot-slide {
     flex: 0 0 min(76vw, 285px);
+    scroll-snap-align: center;
   }
 
   .review-card {

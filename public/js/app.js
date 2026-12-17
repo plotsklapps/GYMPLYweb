@@ -120,9 +120,9 @@
 
   if (track) {
     var slides = Array.prototype.slice.call(track.querySelectorAll('.screenshot-slide'));
-    var dots = dotsContainer
-      ? Array.prototype.slice.call(dotsContainer.querySelectorAll('.carousel-dot'))
-      : [];
+    var dots = [];
+    var stopCount = slides.length;
+    var currentStop = 0;
 
     function getStep() {
       if (slides.length > 1) {
@@ -134,48 +134,108 @@
       return 300;
     }
 
-    function setActiveDot(index) {
+    function getMaxScroll() {
+      return Math.max(0, track.scrollWidth - track.clientWidth);
+    }
+
+    function scrollToStop(index) {
+      var maxScroll = getMaxScroll();
+      var clamped = Math.max(0, Math.min(stopCount - 1, index));
+      if (stopCount <= 1 || maxScroll <= 2) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+        return;
+      }
+      if (stopCount === slides.length && slides[clamped]) {
+        slides[clamped].scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+          inline: 'center'
+        });
+      } else {
+        var targetLeft = Math.round((clamped / (stopCount - 1)) * maxScroll);
+        track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      }
+    }
+
+    function syncIndicators() {
+      var maxScroll = getMaxScroll();
+      if (maxScroll <= 2 || stopCount <= 1) {
+        currentStop = 0;
+      } else {
+        var progress = track.scrollLeft / maxScroll;
+        currentStop = Math.round(progress * (stopCount - 1));
+        currentStop = Math.max(0, Math.min(stopCount - 1, currentStop));
+      }
+
       dots.forEach(function (dot, i) {
-        dot.classList.toggle('is-active', i === index);
-        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+        dot.classList.toggle('is-active', i === currentStop);
+        dot.setAttribute('aria-current', i === currentStop ? 'true' : 'false');
       });
+
+      if (prevBtn) {
+        prevBtn.disabled = track.scrollLeft <= 2;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = maxScroll <= 2 || track.scrollLeft >= maxScroll - 2;
+      }
+    }
+
+    function rebuildDots() {
+      var maxScroll = getMaxScroll();
+      var step = getStep();
+      var nextCount = maxScroll <= 2 || step <= 0
+        ? 1
+        : Math.min(slides.length, Math.max(2, Math.round(maxScroll / step) + 1));
+
+      if (dotsContainer && nextCount !== dots.length) {
+        stopCount = nextCount;
+        dotsContainer.innerHTML = '';
+        dots = [];
+        for (var i = 0; i < stopCount; i++) {
+          (function (idx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'carousel-dot';
+            btn.setAttribute('aria-label', 'View screenshots page ' + (idx + 1) + ' of ' + stopCount);
+            btn.setAttribute('aria-current', 'false');
+            btn.addEventListener('click', function () {
+              scrollToStop(idx);
+            });
+            dotsContainer.appendChild(btn);
+            dots.push(btn);
+          })(i);
+        }
+      } else {
+        stopCount = nextCount;
+      }
+      syncIndicators();
     }
 
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
-        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        scrollToStop(currentStop - 1);
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
-        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+        scrollToStop(currentStop + 1);
       });
     }
-
-    dots.forEach(function (dot, index) {
-      dot.addEventListener('click', function () {
-        if (slides[index]) {
-          slides[index].scrollIntoView({
-            behavior: 'smooth',
-            block: 'nearest',
-            inline: 'center'
-          });
-        }
-      });
-    });
 
     var scrollTimer = null;
     track.addEventListener('scroll', function () {
       if (scrollTimer) window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(function () {
-        var step = getStep();
-        if (step <= 0) return;
-        var index = Math.round(track.scrollLeft / step);
-        index = Math.max(0, Math.min(slides.length - 1, index));
-        setActiveDot(index);
-      }, 60);
+      scrollTimer = window.setTimeout(syncIndicators, 40);
     }, { passive: true });
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(rebuildDots, 120);
+    }, { passive: true });
+
+    rebuildDots();
 
     // Lightbox for full-size screenshot preview
     var lightbox = document.getElementById('screenshot-lightbox');
